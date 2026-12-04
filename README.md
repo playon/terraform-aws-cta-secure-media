@@ -71,6 +71,8 @@ make lambda-deps
 
 This installs `source/lambda/node_modules` and `source/lambda/blackout_sync/node_modules`. `archive_file` zips each source directory as-is, so without this step the deployed Lambdas 500 on cold start with `Cannot find module ...`.
 
+Before publishing a validator change, run `npm install --prefix source/lambda`, `npm run lint --prefix source/lambda`, and `npm test --prefix source/lambda`. Lint checks JavaScript syntax and rejects `await` inside CloudFront Function call arguments. Node and lint are not the CloudFront runtime: test the rendered function with CloudFront `TestFunction` before publishing or deploying it, including current- and previous-key validation and blackout decisions.
+
 ## Consumer cache policy
 
 The validator reads two CloudFront-populated viewer headers:

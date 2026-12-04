@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "test": "jest"
+    "test": "jest",
+    "lint": "eslint --config test-support/eslint.config.cjs . && node test-support/lint-validator.js"
   },
   "jest": {
     "testPathIgnorePatterns": [
@@ -20,6 +21,7 @@
     "cbor-x": "^1.6.4"
   },
   "devDependencies": {
+    "eslint": "10.16.0",
     "jest": "^29.7.0"
   }
 }

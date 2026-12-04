@@ -1,0 +1,22 @@
+version: 2.1
+
+jobs:
+  node-checks:
+    docker:
+      - image: cimg/node:22.14
+    steps:
+      - checkout
+      - run:
+          name: Install Node dependencies
+          command: npm ci --no-audit --no-fund --prefix source/lambda
+      - run:
+          name: Lint Node and CloudFront validator JavaScript
+          command: npm run lint --prefix source/lambda
+      - run:
+          name: Run Node tests
+          command: npm test --prefix source/lambda
+
+workflows:
+  checks:
+    jobs:
+      - node-checks

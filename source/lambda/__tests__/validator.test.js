@@ -434,6 +434,11 @@ describe('CTA validator signing rotation — real COSE HMAC', () => {
     const event = requestFor(currentKey);
     expect(await validator().handler(event)).toBe(event.request);
   });
+  test('missing retained key preserves the current signature rejection', async () => {
+    const result = await validator().handler(requestFor(previousKey));
+    expect(result.statusCode).toBe(401);
+    expect(result.body).toBe('bad_signature');
+  });
   test.each([null, now + 1])('retained key works for staged/future expiry %p', async expiresAt => {
     const event = requestFor(previousKey);
     expect(await validator({ signingKey: previousKey, expiresAt }).handler(event)).toBe(event.request);
