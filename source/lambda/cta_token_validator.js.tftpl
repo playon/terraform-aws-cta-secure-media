@@ -209,7 +209,10 @@ async function handler(event) {
             cwt = cf.cwt.validateToken(tokenBytes, { key: signingKey });
         } catch (currentError) {
             var previous;
-            try { previous = JSON.parse(await kvs.get("key:previous")); } catch (e) { throw currentError; }
+            try {
+                var previousRaw = await kvs.get("key:previous");
+                previous = JSON.parse(previousRaw);
+            } catch (e) { throw currentError; }
             if (!previous || typeof previous.signingKey !== "string" || !previous.signingKey ||
                 (previous.expiresAt !== null && (!Number.isFinite(previous.expiresAt) ||
                  previous.expiresAt <= Date.now() / 1000))) throw currentError;
